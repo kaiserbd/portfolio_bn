@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kaiser Ahmed | Head of IT & IT Infrastructure Manager — kaiserahmed.bd</title>
+  <meta name="description" content="Portfolio of Kaiser Ahmed, Head of IT & IT Infrastructure Manager, System Engineer & Chief of IT at Bangladesh Sangbad Sangstha (BSS), Dhaka. 26+ years of Enterprise IT, SAN, VMware, Networking, and Broadcast AV leadership." />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            canvas: '#0b0f19',
+            surface: '#111827',
+            borderline: '#1f2937',
+            cyanaccent: '#38bdf8',
+            cyanprimary: '#0ea5e9',
+            emeraldstatus: '#10b981',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Subtle tech-grid background pattern for Hero */
+    .tech-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(31, 41, 55, 0.45) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(31, 41, 55, 0.45) 1px, transparent 1px);
+      background-size: 40px 40px;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 25%, #000 50%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 25%, #000 50%, transparent 100%);
+    }
+
+    /* Smooth pulse for status indicator */
+    @keyframes statusPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+      50% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+    }
+    .status-dot-pulse {
+      animation: statusPulse 2.2s infinite;
+    }
+
+    /* Subtle hover glow on cards */
+    .tech-card {
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .tech-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(56, 189, 248, 0.45);
+      box-shadow: 0 12px 30px -12px rgba(14, 165, 233, 0.18);
+    }
+
+    /* Toast animation */
+    .toast-enter {
+      transform: translateY(16px);
+      opacity: 0;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+    .toast-enter.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Clean Print / PDF CV Styling */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+      }
+      header, #project-filters, #contact-form, #toast, .no-print {
+        display: none !important;
+      }
+      .tech-grid-bg, .status-dot-pulse {
+        display: none !important;
+      }
+      section {
+        padding-top: 1.25rem !important;
+        padding-bottom: 1.25rem !important;
+        border-color: #d1d5db !important;
+        page-break-inside: avoid;
+      }
+      .bg-canvas, .bg-surface, .bg-surface\/90, .bg-surface\/20 {
+        background: #ffffff !important;
+        border-color: #d1d5db !important;
+        box-shadow: none !important;
+      }
+      h1, h2, h3, h4, strong {
+        color: #000000 !important;
+      }
+      p, li, span, a {
+        color: #1f2937 !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-canvas text-slate-200 font-sans antialiased selection:bg-cyanprimary/30 selection:text-cyanaccent overflow-x-hidden">
+
+  <!-- 1. Sticky Glassmorphism Navigation Bar -->
+  <header class="sticky top-0 z-50 w-full bg-canvas/80 backdrop-blur-md border-b border-borderline/80 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand Mark -->
+        <a href="#about" class="flex items-center gap-2.5 group">
+          <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-cyanaccent to-cyanprimary flex items-center justify-center text-canvas font-mono font-bold text-sm shadow-lg shadow-cyanprimary/20">
+            KA
+          </div>
+          <div class="flex flex-col leading-tight">
+            <span class="font-bold text-white tracking-tight text-sm sm:text-base group-hover:text-cyanaccent transition-colors">Kaiser Ahmed</span>
+            <span class="font-mono text-[11px] text-cyanaccent">kaiserahmed.bd</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-1">
+          <a href="#about" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-cyanaccent hover:bg-surface/60 transition-colors">About</a>
+          <a href="#experience" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-cyanaccent hover:bg-surface/60 transition-colors">Experience</a>
+          <a href="#projects" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-cyanaccent hover:bg-surface/60 transition-colors">Projects</a>
+          <a href="#broadcast" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-cyanaccent hover:bg-surface/60 transition-colors">Broadcast/AV</a>
+          <a href="#skills" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-cyanaccent hover:bg-surface/60 transition-colors">Skills</a>
+          <a href="#education" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-cyanaccent hover:bg-surface/60 transition-colors">Education</a>
+          <a href="#contact" class="ml-2 px-4 py-2 rounded-lg text-sm font-semibold bg-cyanprimary hover:bg-cyanaccent text-canvas transition-colors shadow-lg shadow-cyanprimary/20">Contact</a>
+        </nav>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="lg:hidden p-2 rounded-lg text-slate-300 hover:text-white hover:bg-surface border border-borderline transition-colors">
+          <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-surface/95 backdrop-blur-lg border-b border-borderline">
+      <div class="px-4 py-3 space-y-1">
+        <a href="#about" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-canvas hover:text-cyanaccent">About</a>
+        <a href="#experience" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-canvas hover:text-cyanaccent">Experience</a>
+        <a href="#projects" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-canvas hover:text-cyanaccent">Projects</a>
+        <a href="#broadcast" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-canvas hover:text-cyanaccent">Broadcast/AV</a>
+        <a href="#skills" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-canvas hover:text-cyanaccent">Skills</a>
+        <a href="#education" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-canvas hover:text-cyanaccent">Education</a>
+        <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-semibold text-canvas bg-cyanprimary hover:bg-cyanaccent text-center mt-2">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. Hero Section -->
+    <section id="about" class="relative overflow-hidden pt-12 pb-16 sm:pt-20 sm:pb-24">
+      <!-- Tech Grid & Radial Ambient Glow -->
+      <div class="absolute inset-0 tech-grid-bg pointer-events-none"></div>
+      <div class="absolute top-12 left-1/2 -translate-x-1/2 w-[650px] h-[320px] bg-cyanprimary/15 blur-[120px] rounded-full pointer-events-none"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Left Content Column -->
+          <div class="lg:col-span-8">
+            <!-- Status Badge -->
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-surface border border-borderline mb-6">
+              <span class="w-2.5 h-2.5 rounded-full bg-emeraldstatus status-dot-pulse"></span>
+              <span class="font-mono text-xs sm:text-sm text-emeraldstatus font-medium">Available for Head of IT / IT Infrastructure Leadership</span>
+            </div>
+
+            <!-- Headline -->
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight">
+              Kaiser Ahmed
+            </h1>
+
+            <!-- Title -->
+            <p class="mt-3 text-lg sm:text-2xl font-semibold text-cyanaccent tracking-tight">
+              Head of IT <span class="text-slate-600 mx-1.5">|</span> IT Infrastructure Manager
+            </p>
+
+            <!-- Summary -->
+            <p class="mt-5 text-base sm:text-lg text-slate-300 leading-relaxed max-w-3xl">
+              System Engineer &amp; Chief of IT at <strong class="text-white font-semibold">Bangladesh Sangbad Sangstha (BSS)</strong> with 26+ years of experience across enterprise IT operations, server &amp; SAN storage infrastructure, virtualization, networking, cybersecurity, and digital news operations.
+            </p>
+
+            <!-- Contact Chips -->
+            <div class="mt-6 flex flex-wrap gap-2.5 text-xs sm:text-sm font-mono">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface border border-borderline text-slate-300">
+                <svg class="w-3.5 h-3.5 text-cyanaccent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                Dhaka, Bangladesh
+              </span>
+              <a href="tel:+8801713389850" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface border border-borderline text-slate-300 hover:border-cyanaccent hover:text-white transition-colors">
+                <svg class="w-3.5 h-3.5 text-cyanaccent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                </svg>
+                +8801713389850
+              </a>
+              <a href="tel:+8801886389850" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface border border-borderline text-slate-300 hover:border-cyanaccent hover:text-white transition-colors">
+                <svg class="w-3.5 h-3.5 text-cyanaccent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                </svg>
+                +8801886389850
+              </a>
+              <a href="mailto:kaiser.ahmed@bssnews.net" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface border border-borderline text-slate-300 hover:border-cyanaccent hover:text-white transition-colors">
+                <svg class="w-3.5 h-3.5 text-cyanaccent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+                kaiser.ahmed@bssnews.net
+              </a>
+              <a href="https://www.kaiserahmed.bd" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface border border-borderline text-cyanaccent hover:border-cyanaccent transition-colors">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
+                </svg>
+                www.kaiserahmed.bd
+              </a>
+            </div>
+
+            <!-- CTA Buttons -->
+            <div class="mt-8 flex flex-wrap gap-3.5 no-print">
+              <a href="#projects" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-cyanprimary hover:bg-cyanaccent text-canvas font-semibold text-sm sm:text-base transition-all shadow-lg shadow-cyanprimary/25">
+                <span>View Projects</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </a>
+              <button type="button" onclick="window.print()" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-surface hover:bg-borderline/80 text-white border border-borderline font-semibold text-sm sm:text-base transition-all">
+                <svg class="w-4 h-4 text-cyanaccent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+                </svg>
+                <span>Download / Print CV</span>
+              </button>
+              <a href="#contact" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-surface/60 hover:bg-surface text-cyanaccent border border-cyanprimary/40 font-semibold text-sm sm:text-base transition-all">
+                <span>Contact Me</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Portrait Photo Slot -->
+          <div class="lg:col-span-4 flex justify-center lg:justify-end">
+            <div class="relative w-56 h-56 sm:w-64 sm:h-64 rounded-2xl bg-gradient-to-br from-surface via-canvas to-surface border-2 border-cyanprimary/40 p-2 shadow-2xl shadow-cyanprimary/15">
+              <!-- Replace src="photo.jpg" with your actual CV headshot image file -->
+              <img
+                src="my_photo.jpg"
+                alt="Kaiser Ahmed — Head of IT & IT Infrastructure Manager"
+                class="w-full h-full object-cover rounded-xl hidden"
+                onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden');"
+                onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+              />
+              <div class="w-full h-full rounded-xl bg-gradient-to-br from-cyanprimary/20 to-surface flex flex-col items-center justify-center text-center p-4 border border-borderline">
+                <span class="text-5xl sm:text-6xl font-extrabold font-mono text-cyanaccent tracking-tight">KA</span>
+                <span class="mt-2 font-mono text-[11px] text-slate-400">Portrait Slot</span>
+                <span class="mt-0.5 font-mono text-[10px] text-slate-500">Replace src="photo.jpg"</span>
+              </div>
+              <div class="absolute -bottom-3 -right-3 px-3 py-1 rounded-lg bg-surface border border-emeraldstatus/40 font-mono text-[11px] text-emeraldstatus shadow-lg no-print">
+                26+ Yrs Exp
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Stats Bar -->
+        <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-4 sm:p-5 rounded-xl bg-surface/90 border border-borderline">
+            <p class="font-mono text-xs text-slate-400 uppercase tracking-wider">Total Experience</p>
+            <p class="mt-1 text-lg font-bold text-white">26+ Years</p>
+            <p class="text-xs text-slate-400 mt-0.5">IT Infrastructure &amp; Leadership</p>
+          </div>
+          <div class="p-4 sm:p-5 rounded-xl bg-surface/90 border border-borderline">
+            <p class="font-mono text-xs text-slate-400 uppercase tracking-wider">Flagship Platform</p>
+            <p class="mt-1 text-lg font-bold text-white">BSS News Portal</p>
+            <p class="text-xs text-cyanaccent font-mono mt-0.5">www.bssnews.net (Since 2001)</p>
+          </div>
+          <div class="p-4 sm:p-5 rounded-xl bg-surface/90 border border-borderline">
+            <p class="font-mono text-xs text-slate-400 uppercase tracking-wider">Latest Handover</p>
+            <p class="mt-1 text-lg font-bold text-white">Audio-Visual Project</p>
+            <p class="text-xs text-emeraldstatus font-mono mt-0.5">Completed April 2026</p>
+          </div>
+          <div class="p-4 sm:p-5 rounded-xl bg-surface/90 border border-borderline">
+            <p class="font-mono text-xs text-slate-400 uppercase tracking-wider">Custom Domain</p>
+            <p class="mt-1 text-lg font-bold text-white">kaiserahmed.bd</p>
+            <p class="text-xs text-slate-400 mt-0.5">Enterprise &amp; Broadcast Profile</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Leadership & Technical Strengths (Skills Matrix) -->
+    <section id="skills" class="py-16 sm:py-24 border-t border-borderline/60">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-12">
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-cyanaccent">// Leadership &amp; Technical Strengths</span>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-white tracking-tight">Core Technical Expertise</h2>
+          <p class="mt-3 text-slate-400 text-sm sm:text-base">
+            Comprehensive command of enterprise IT operations, SAN storage, virtualization, Cisco UC, cybersecurity, and live broadcast workflows.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Skill 1 -->
+          <div class="tech-card p-6 rounded-2xl bg-surface border border-borderline">
+            <h3 class="text-base font-bold text-white mb-2">IT Operations &amp; Leadership</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Strategic infrastructure leadership, IT policy formulation, vendor evaluation, procurement, and newsroom operations continuity.
+            </p>
+          </div>
+          <!-- Skill 2 -->
+          <div class="tech-card p-6 rounded-2xl bg-surface border border-borderline">
+            <h3 class="text-base font-bold text-white mb-2">Windows Server &amp; Linux</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Windows Server &amp; Linux systems administration, Active Directory, server hardening, and enterprise service availability.
+            </p>
+          </div>
+          <!-- Skill 3 -->
+          <div class="tech-card p-6 rounded-2xl bg-surface border border-borderline">
+            <h3 class="text-base font-bold text-white mb-2">Servers, SAN &amp; Storage</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              IBM BladeCenter S/E, IBM DS3300 iSCSI, DS3200 SAS SAN storage, HPE ProLiant DL380 Gen9, and enterprise NAS deployment.
+            </p>
+          </div>
+          <!-- Skill 4 -->
+          <div class="tech-card p-6 rounded-2xl bg-surface border border-borderline">
+            <h3 class="text-base font-bold text-white mb-2">VMware &amp; Virtualization</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              VMware ESXi hosts, vCenter, VMware Storage Appliance, and VMware Operations Management deployment and troubleshooting.
+            </p>
+          </div>
+          <!-- Skill 5 -->
+          <div class="tech-card p-6 rounded-2xl bg-surface border border-borderline">
+            <h3 class="text-base font-bold text-white mb-2">Networking &amp; Cisco UC</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              LAN/WAN, structured cabling, fiber-optic networking, Cisco UC (CUCM 10.5.2, IM&amp;P, Jabber), and Cisco ASR routers.
+            </p>
+          </div>
+          <!-- Skill 6 -->
+          <div class="tech-card p-6 rounded-2xl bg-surface border border-borderline">
+            <h3 class="text-base font-bold text-white mb-2">Cybersecurity &amp; Recovery</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Network security, endpoint protection, certificate management, automated backup strategies, and disaster recovery planning.
+            </p>
+          </div>
+          <!-- Skill 7 -->
+          <div class="tech-card p-6 rounded-2xl bg-surface border border-borderline">
+            <h3 class="text-base font-bold text-white mb-2">Web, DB &amp; Cloud Platforms</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Laravel web platforms, BSS News Portal architecture, Oracle DBA fundamentals, DNS/domain management, and cloud hosting.
+            </p>
+          </div>
+          <!-- Skill 8 -->
+          <div class="tech-card p-6 rounded-2xl bg-surface border border-borderline">
+            <h3 class="text-base font-bold text-white mb-2">Projects &amp; Broadcast/AV</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Turnkey IT project delivery, technical support, service delivery, Kiloview encoders, SRT live streaming, and OBS production.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Complete Professional Experience Timeline -->
+    <section id="experience" class="py-16 sm:py-24 border-t border-borderline/60 bg-surface/20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-12">
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-cyanaccent">// Career History</span>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-white tracking-tight">Professional Experience</h2>
+          <p class="mt-3 text-slate-400 text-sm sm:text-base">
+            A progressive career spanning hardware engineering, enterprise virtualization, national news agency IT leadership, and broadcast systems.
+          </p>
+        </div>
+
+        <div class="relative border-l-2 border-borderline ml-3 sm:ml-4 space-y-8 pl-6 sm:pl-10">
+          <!-- Role 1: BSS -->
+          <div class="relative">
+            <span class="absolute -left-[33px] sm:-left-[49px] top-2 w-4 h-4 rounded-full bg-cyanaccent border-4 border-canvas shadow-[0_0_12px_rgba(56,189,248,0.8)]"></span>
+            <div class="p-6 sm:p-8 rounded-2xl bg-surface border border-borderline">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+                <h3 class="text-xl font-bold text-white">System Engineer &amp; Chief of IT</h3>
+                <span class="font-mono text-xs px-3 py-1 rounded-full bg-cyanprimary/10 border border-cyanprimary/30 text-cyanaccent w-fit">16 August 2000 – Present</span>
+              </div>
+              <p class="text-sm font-medium text-slate-300 mb-4">
+                Bangladesh Sangbad Sangstha (BSS) — Dhaka <span class="text-slate-500 mx-1">•</span> <span class="text-emeraldstatus font-mono text-xs">Permanent since 1 July 2002</span>
+              </p>
+              <ul class="space-y-2 text-sm text-slate-300 leading-relaxed list-disc list-inside marker:text-cyanaccent">
+                <li>Lead and support the agency’s IT operations and infrastructure, including systems, network services, and technology platforms.</li>
+                <li>Administer and maintain LAN/WAN environments, servers, workstations, printers, and related IT services supporting newsroom operations.</li>
+                <li>Support news-gathering and news-distribution systems and their associated server, network, and communications infrastructure.</li>
+                <li>Involved in development of the BSS news portal (<span class="font-mono text-cyanaccent">www.bssnews.net</span>) from its inception in 2001, with continuing technical development, maintenance, and operational support.</li>
+                <li>Played a key role in the 2014–2016 infrastructure upgrade: replacement of desktop computers, servers, and network equipment; installation of new storage and IP cameras; and complete rebuilding of the computer network.</li>
+                <li>Assumed end-to-end technical responsibility for the turnkey audio-visual news project, covering supply, installation, testing, and commissioning. Successfully completed and handed over to BSS in April 2026.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Role 2: Qntrack Limited -->
+          <div class="relative">
+            <span class="absolute -left-[33px] sm:-left-[49px] top-2 w-4 h-4 rounded-full bg-cyanprimary border-4 border-canvas"></span>
+            <div class="p-6 sm:p-8 rounded-2xl bg-surface border border-borderline">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+                <h3 class="text-xl font-bold text-white">IT Manager</h3>
+                <span class="font-mono text-xs px-3 py-1 rounded-full bg-canvas border border-borderline text-slate-300 w-fit">April 2000 – August 2000</span>
+              </div>
+              <p class="text-sm font-medium text-slate-300 mb-4">Qntrack Limited — Dhaka</p>
+              <ul class="space-y-2 text-sm text-slate-300 leading-relaxed list-disc list-inside marker:text-cyanaccent">
+                <li>Developed the computer network solution for a medical transcription company.</li>
+                <li>Administered and maintained the computer network and medical transcription software systems.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Role 3: CompTech Network System -->
+          <div class="relative">
+            <span class="absolute -left-[33px] sm:-left-[49px] top-2 w-4 h-4 rounded-full bg-cyanprimary border-4 border-canvas"></span>
+            <div class="p-6 sm:p-8 rounded-2xl bg-surface border border-borderline">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+                <h3 class="text-xl font-bold text-white">System Engineer</h3>
+                <span class="font-mono text-xs px-3 py-1 rounded-full bg-canvas border border-borderline text-slate-300 w-fit">October 1996 – March 2000</span>
+              </div>
+              <p class="text-sm font-medium text-slate-300 mb-4">CompTech Network System (Pvt.) Ltd. — Dhaka</p>
+              <ul class="space-y-2 text-sm text-slate-300 leading-relaxed list-disc list-inside marker:text-cyanaccent">
+                <li>Installed, configured, and troubleshot desktop computers, branded PCs, servers, and network systems.</li>
+                <li>Installed BSS’s original desktop computers, servers, printers, and network equipment in late 1998 while employed by CompTech.</li>
+                <li>Delivered server and network installations for clients including BSS, NIIT Chittagong, and Army Headquarters.</li>
+                <li>Completed structured cabling and fiber-optic network work for corporate and international-organization environments.</li>
+                <li>Installed and configured IBM BladeCenter S/E systems and associated SAN storage, including IBM DS3300 iSCSI and DS3200 SAS storage systems, for client projects.</li>
+                <li>Installed and configured VMware environments including ESXi hosts, vCenter, VMware Storage Appliance, and VMware Operations Management; provided maintenance and troubleshooting.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Role 4: Siscon Electronics -->
+          <div class="relative">
+            <span class="absolute -left-[33px] sm:-left-[49px] top-2 w-4 h-4 rounded-full bg-slate-600 border-4 border-canvas"></span>
+            <div class="p-6 sm:p-8 rounded-2xl bg-surface border border-borderline">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+                <h3 class="text-xl font-bold text-white">PCB Layout Designer</h3>
+                <span class="font-mono text-xs px-3 py-1 rounded-full bg-canvas border border-borderline text-slate-300 w-fit">1996</span>
+              </div>
+              <p class="text-sm font-medium text-slate-300 mb-4">Siscon Electronics (Pvt.) Ltd. — Dhaka</p>
+              <ul class="space-y-2 text-sm text-slate-300 leading-relaxed list-disc list-inside marker:text-cyanaccent">
+                <li>Designed printed circuit board layouts using Board Maker software; completed PCB layout and industrial PCB construction training through BSCIC.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Selected Projects Showcase -->
+    <section id="projects" class="py-16 sm:py-24 border-t border-borderline/60">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div class="max-w-2xl">
+            <span class="font-mono text-xs font-semibold uppercase tracking-widest text-cyanaccent">// Track Record</span>
+            <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-white tracking-tight">Selected Projects</h2>
+            <p class="mt-3 text-slate-400 text-sm sm:text-base">
+              Key deployments spanning national news infrastructure, SAN/virtualization, Cisco UC, and turnkey broadcast engineering.
+            </p>
+          </div>
+
+          <!-- Interactive Category Filter Tabs -->
+          <div id="project-filters" class="flex flex-wrap gap-2 no-print">
+            <button data-filter="all" class="filter-btn active px-3.5 py-1.5 rounded-lg font-mono text-xs font-medium bg-cyanprimary text-canvas transition-colors">All</button>
+            <button data-filter="enterprise" class="filter-btn px-3.5 py-1.5 rounded-lg font-mono text-xs font-medium bg-surface border border-borderline text-slate-300 hover:border-cyanaccent transition-colors">Enterprise IT</button>
+            <button data-filter="news" class="filter-btn px-3.5 py-1.5 rounded-lg font-mono text-xs font-medium bg-surface border border-borderline text-slate-300 hover:border-cyanaccent transition-colors">News &amp; Web</button>
+            <button data-filter="broadcast" class="filter-btn px-3.5 py-1.5 rounded-lg font-mono text-xs font-medium bg-surface border border-borderline text-slate-300 hover:border-cyanaccent transition-colors">Broadcast/AV</button>
+            <button data-filter="san" class="filter-btn px-3.5 py-1.5 rounded-lg font-mono text-xs font-medium bg-surface border border-borderline text-slate-300 hover:border-cyanaccent transition-colors">Virtualization &amp; SAN</button>
+          </div>
+        </div>
+
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Project 1: BSS Audio-Visual News Project -->
+          <article data-category="broadcast" class="project-card tech-card p-6 rounded-2xl bg-surface border border-borderline flex flex-col justify-between lg:col-span-2">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="font-mono text-xs px-2.5 py-1 rounded-full bg-emeraldstatus/10 border border-emeraldstatus/30 text-emeraldstatus">Completed &amp; Handed Over April 2026</span>
+                <span class="font-mono text-xs text-slate-500">Broadcast/AV</span>
+              </div>
+              <h3 class="text-xl font-bold text-white">BSS Audio-Visual News Project</h3>
+              <p class="mt-3 text-sm text-slate-300 leading-relaxed">
+                End-to-end technical responsibility for turnkey supply, installation, testing, and commissioning of BSS's modern audio-visual news production and live broadcasting workflow.
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-borderline/70 flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-md bg-canvas font-mono text-[11px] text-cyanaccent">Turnkey AV</span>
+              <span class="px-2.5 py-1 rounded-md bg-canvas font-mono text-[11px] text-slate-300">Kiloview</span>
+              <span class="px-2.5 py-1 rounded-md bg-canvas font-mono text-[11px] text-slate-300">SRT Bonding</span>
+              <span class="px-2.5 py-1 rounded-md bg-canvas font-mono text-[11px] text-slate-300">Commissioning</span>
+            </div>
+          </article>
+
+          <!-- Project 2: BSS News Portal -->
+          <article data-category="news" class="project-card tech-card p-6 rounded-2xl bg-surface border border-borderline flex flex-col justify-between">
+            <div>
+              <span class="font-mono text-xs px-2.5 py-1 rounded-full bg-cyanprimary/10 border border-cyanprimary/30 text-cyanaccent inline-block mb-3">Since 2001</span>
+              <h3 class="text-xl font-bold text-white">BSS News Portal</h3>
+              <p class="font-mono text-xs text-cyanaccent mt-1">www.bssnews.net</p>
+              <p class="mt-3 text-sm text-slate-300 leading-relaxed">
+                Involvement from inception in 2001 with continuing technical development, maintenance, and high-availability operational support.
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-borderline/70 flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-md bg-canvas font-mono text-[11px] text-cyanaccent">Web Platform</span>
+              <span class="px-2.5 py-1 rounded-md bg-canvas font-mono text-[11px] text-slate-300">Laravel</span>
+              <span class="px-2.5 py-1 rounded-md bg-canvas font-mono text-[11px] text-slate-300">High Availability</span>
+            </div>
+          </article>
+
+          <!-- Project 3: BSS IT Infrastructure Modernization -->
+          <article data-category="enterprise" class="project-card tech-card p-6 rounded-2xl bg-surface border border-borderline flex flex-col justify-between">
+            <div>
+              <span class="font-mono text-xs px-2.5 py-1 rounded-full bg-canvas border border-borderline text-slate-300 inline-block mb-3">2014 – 2016</span>
+              <h3 class="text-xl font-bold text-white">BSS IT Infrastructure Modernization</h3>
+              <p class="mt-3 text-sm text-slate-300 leading-relaxed">
+                Comprehensive desktop, server, and network replacement; new storage deployment; IP camera installation; and complete network rebuild.
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-borderline/70 flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-md bg-canvas font-mono text-[11px] text-cyanaccent">Network Rebuild</span>
+              <span class="px-2.5 py-1 rounded-md bg-canvas font-mono text-[11px] text-slate-300">Storage</span>
+              <span class="px-2.5 py-1 rounded-md bg-canvas font-mono text-[11px] text-slate-300">IP Cameras</span>
+            </div>
+          </article>
+
+          <!-- Project 4: IBM BladeCenter, SAN & VMware Deployments -->
+          <article data-category="san" class="project-card tech-card p-6 rounded-2xl bg-surface border border-borderline flex flex-col justify-between">
+            <div>
+              <span class="font-mono text-xs px-2.5 py-1 rounded-full bg-canvas border border-borderline text-slate-300 inline-block mb-3">CompTech Clients</span>
+              <h3 class="text-xl font-bold text-white">IBM BladeCenter, SAN &amp; VMware</h3>
+              <p class="mt-3 text-sm text-slate-300 leading-relaxed">
+                Server and SAN storage deployment (IBM BladeCenter S/E, DS3300 iSCSI, DS3200 SAS), VMware ESXi/vCenter virtualization, maintenance, and troubleshooting.
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-borderline/70 flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-md bg-canvas font-mono text-[11px] text-cyanaccent">BladeCenter S/E</span>
+              <span class="px-2.5 py-1 rounded-md bg-canvas font-mono text-[11px] text-slate-300">DS3300/3200 SAN</span>
+              <span class="px-2.5 py-1 rounded-md bg-canvas font-mono text-[11px] text-slate-300">VMware</span>
+            </div>
+          </article>
+
+          <!-- Project 5: Enterprise Cisco UC & HPE ProLiant Infrastructure -->
+          <article data-category="enterprise" class="project-card tech-card p-6 rounded-2xl bg-surface border border-borderline flex flex-col justify-between">
+            <div>
+              <span class="font-mono text-xs px-2.5 py-1 rounded-full bg-cyanprimary/10 border border-cyanprimary/30 text-cyanaccent inline-block mb-3">Ongoing</span>
+              <h3 class="text-xl font-bold text-white">Enterprise Cisco UC &amp; HPE ProLiant</h3>
+              <p class="mt-3 text-sm text-slate-300 leading-relaxed">
+                Administration of CUCM 10.5.2, IM&amp;P, Jabber softphones, Cisco ASR routing, and HPE ProLiant DL380 Gen9 enterprise server infrastructure.
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-borderline/70 flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-md bg-canvas font-mono text-[11px] text-cyanaccent">CUCM 10.5.2</span>
+              <span class="px-2.5 py-1 rounded-md bg-canvas font-mono text-[11px] text-slate-300">HPE DL380 Gen9</span>
+              <span class="px-2.5 py-1 rounded-md bg-canvas font-mono text-[11px] text-slate-300">Cisco ASR</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Dedicated Broadcast / AV & @bssaudiovisual Section -->
+    <section id="broadcast" class="py-16 sm:py-24 border-t border-borderline/60 bg-surface/20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="relative rounded-3xl bg-gradient-to-br from-surface via-surface to-canvas border border-cyanprimary/30 p-7 sm:p-10 lg:p-12 overflow-hidden shadow-2xl shadow-cyanprimary/10">
+          <div class="absolute -top-24 -right-24 w-72 h-72 bg-cyanprimary/15 blur-[90px] rounded-full pointer-events-none"></div>
+
+          <div class="relative">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-10">
+              <div class="max-w-2xl">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/30 mb-4">
+                  <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+                  <span class="font-mono text-xs text-red-400 font-medium">BROADCAST / AV &amp; DIGITAL STREAMING</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">
+                  Turnkey AV Project &amp; <span class="text-cyanaccent font-mono">@bssaudiovisual</span>
+                </h2>
+                <p class="mt-3 text-slate-300 text-sm sm:text-base leading-relaxed">
+                  Delivering the turnkey BSS Audio-Visual News Project (completed and handed over April 2026) and operating the <strong class="text-white">@bssaudiovisual</strong> YouTube broadcast pipeline for low-latency live news coverage.
+                </p>
+              </div>
+              <div class="no-print shrink-0">
+                <a href="https://youtube.com/@bssaudiovisual" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl bg-red-600 hover:bg-red-500 text-white font-semibold text-sm sm:text-base transition-all shadow-lg shadow-red-600/25">
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                  </svg>
+                  <span>Visit @bssaudiovisual</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Visual Signal-Flow Diagram -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 items-center">
+              <!-- Step 1 -->
+              <div class="relative p-5 rounded-2xl bg-canvas border border-borderline text-center">
+                <p class="font-mono text-[10px] text-cyanaccent uppercase tracking-widest mb-1">Stage 01</p>
+                <h3 class="text-sm font-bold text-white">Camera / Source</h3>
+                <p class="text-xs text-slate-400 mt-1">Field cameras &amp; live audio feeds</p>
+              </div>
+              <!-- Step 2 -->
+              <div class="relative p-5 rounded-2xl bg-canvas border border-cyanprimary/40 text-center">
+                <p class="font-mono text-[10px] text-cyanaccent uppercase tracking-widest mb-1">Stage 02</p>
+                <h3 class="text-sm font-bold text-white">Kiloview Encoder / SRT</h3>
+                <p class="text-xs text-slate-400 mt-1">4-SIM cellular bonding &amp; SRT ingest</p>
+              </div>
+              <!-- Step 3 -->
+              <div class="relative p-5 rounded-2xl bg-canvas border border-cyanprimary/40 text-center">
+                <p class="font-mono text-[10px] text-cyanaccent uppercase tracking-widest mb-1">Stage 03</p>
+                <h3 class="text-sm font-bold text-white">OBS / Production</h3>
+                <p class="text-xs text-slate-400 mt-1">Switching, graphics &amp; audio mix</p>
+              </div>
+              <!-- Step 4 -->
+              <div class="relative p-5 rounded-2xl bg-canvas border border-emeraldstatus/40 text-center">
+                <p class="font-mono text-[10px] text-emeraldstatus uppercase tracking-widest mb-1">Stage 04</p>
+                <h3 class="text-sm font-bold text-white">YouTube Broadcast</h3>
+                <p class="text-xs text-slate-400 mt-1">@bssaudiovisual Live &amp; VOD</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Education, Certifications & Languages Section -->
+    <section id="education" class="py-16 sm:py-24 border-t border-borderline/60">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-12">
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-cyanaccent">// Credentials</span>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-white tracking-tight">Education, Certifications &amp; Languages</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Academic & Professional Training Grid -->
+          <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-5 rounded-2xl bg-surface border border-borderline">
+              <span class="font-mono text-xs text-cyanaccent">2006</span>
+              <h3 class="text-base font-bold text-white mt-1">Diploma in ICT</h3>
+              <p class="text-xs text-slate-400 mt-1 leading-relaxed">Bangladesh Korea Institute of Information Communication Technology (jointly established with Bangladesh Computer Council)</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-surface border border-borderline">
+              <span class="font-mono text-xs text-cyanaccent">2009</span>
+              <h3 class="text-base font-bold text-white mt-1">Bachelor of Commerce (B.Com)</h3>
+              <p class="text-xs text-slate-400 mt-1">T&amp;T College</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-surface border border-borderline">
+              <span class="font-mono text-xs text-cyanaccent">2002</span>
+              <h3 class="text-base font-bold text-white mt-1">Oracle DBA</h3>
+              <p class="text-xs text-slate-400 mt-1">Base Computer Education</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-surface border border-borderline">
+              <span class="font-mono text-xs text-cyanaccent">2003</span>
+              <h3 class="text-base font-bold text-white mt-1">IELTS Preparation Course</h3>
+              <p class="text-xs text-slate-400 mt-1">British Council</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-surface border border-borderline">
+              <span class="font-mono text-xs text-cyanaccent">1996</span>
+              <h3 class="text-base font-bold text-white mt-1">HSC</h3>
+              <p class="text-xs text-slate-400 mt-1">Tejgaon College</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-surface border border-borderline">
+              <span class="font-mono text-xs text-cyanaccent">1993</span>
+              <h3 class="text-base font-bold text-white mt-1">SSC</h3>
+              <p class="text-xs text-slate-400 mt-1">Wills Little Flower School and College</p>
+            </div>
+          </div>
+
+          <!-- Languages Panel -->
+          <div class="lg:col-span-4">
+            <div class="p-6 rounded-2xl bg-surface border border-borderline h-full flex flex-col justify-center">
+              <h3 class="text-lg font-bold text-white mb-5">Languages</h3>
+              <div class="space-y-4">
+                <div>
+                  <div class="flex justify-between text-sm mb-1.5">
+                    <span class="font-semibold text-white">Bengali</span>
+                    <span class="font-mono text-xs text-emeraldstatus">Native</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-canvas overflow-hidden">
+                    <div class="h-full w-full bg-emeraldstatus rounded-full"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-sm mb-1.5">
+                    <span class="font-semibold text-white">English</span>
+                    <span class="font-mono text-xs text-cyanaccent">Professional</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-canvas overflow-hidden">
+                    <div class="h-full w-[90%] bg-cyanaccent rounded-full"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Contact Section -->
+    <section id="contact" class="py-16 sm:py-24 border-t border-borderline/60 bg-surface/20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <!-- Direct Contact Cards -->
+          <div class="lg:col-span-5">
+            <span class="font-mono text-xs font-semibold uppercase tracking-widest text-cyanaccent">// Connect</span>
+            <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-white tracking-tight">Get in Touch</h2>
+            <p class="mt-4 text-slate-300 text-sm sm:text-base leading-relaxed">
+              Open to discussions regarding <strong class="text-white">Head of IT / IT Infrastructure Manager</strong> leadership roles, enterprise architecture consulting, or live broadcast engineering collaborations.
+            </p>
+
+            <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3.5">
+              <div class="p-4 rounded-xl bg-surface border border-borderline flex items-center justify-between gap-3">
+                <div>
+                  <p class="font-mono text-[10px] text-slate-400 uppercase">Phone</p>
+                  <a href="tel:+8801713389850" class="text-sm font-mono font-semibold text-white hover:text-cyanaccent">+8801713389850</a>
+                </div>
+              </div>
+              <div class="p-4 rounded-xl bg-surface border border-borderline flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <p class="font-mono text-[10px] text-slate-400 uppercase">Email</p>
+                  <a href="mailto:kaiser.ahmed@bssnews.net" class="text-sm font-mono font-semibold text-cyanaccent hover:underline truncate block">kaiser.ahmed@bssnews.net</a>
+                </div>
+                <button id="copy-email-btn" type="button" class="no-print shrink-0 px-3 py-1.5 rounded-lg bg-canvas border border-borderline text-xs font-mono text-slate-300 hover:border-cyanaccent hover:text-white transition-colors">
+                  Copy Email
+                </button>
+              </div>
+              <div class="p-4 rounded-xl bg-surface border border-borderline">
+                <p class="font-mono text-[10px] text-slate-400 uppercase">Location</p>
+                <p class="text-sm font-semibold text-white">Dhaka, Bangladesh</p>
+              </div>
+              <div class="p-4 rounded-xl bg-surface border border-borderline">
+                <p class="font-mono text-[10px] text-slate-400 uppercase">Website</p>
+                <a href="https://www.kaiserahmed.bd" target="_blank" rel="noopener noreferrer" class="text-sm font-mono font-semibold text-cyanaccent hover:underline">www.kaiserahmed.bd</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Contact Form -->
+          <div class="lg:col-span-7 no-print">
+            <form id="contact-form" class="p-6 sm:p-8 rounded-2xl bg-surface border border-borderline space-y-5" novalidate>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="name" class="block font-mono text-xs text-slate-400 mb-2">Your Name *</label>
+                  <input id="name" name="name" type="text" required placeholder="e.g., Tanvir Rahman" class="w-full px-4 py-2.5 rounded-xl bg-canvas border border-borderline text-white placeholder-slate-500 text-sm focus:outline-none focus:border-cyanaccent transition-colors" />
+                </div>
+                <div>
+                  <label for="email" class="block font-mono text-xs text-slate-400 mb-2">Email Address *</label>
+                  <input id="email" name="email" type="email" required placeholder="name@company.com" class="w-full px-4 py-2.5 rounded-xl bg-canvas border border-borderline text-white placeholder-slate-500 text-sm focus:outline-none focus:border-cyanaccent transition-colors" />
+                </div>
+              </div>
+              <div>
+                <label for="subject" class="block font-mono text-xs text-slate-400 mb-2">Inquiry Subject</label>
+                <select id="subject" name="subject" class="w-full px-4 py-2.5 rounded-xl bg-canvas border border-borderline text-white text-sm focus:outline-none focus:border-cyanaccent transition-colors">
+                  <option value="Head of IT / Infrastructure Role">Head of IT / IT Infrastructure Manager Role</option>
+                  <option value="Infrastructure Consulting">Enterprise Infrastructure Consulting</option>
+                  <option value="Broadcast & AV Engineering">Broadcast &amp; AV Engineering Collaboration</option>
+                  <option value="General Inquiry">General Inquiry</option>
+                </select>
+              </div>
+              <div>
+                <label for="message" class="block font-mono text-xs text-slate-400 mb-2">Message *</label>
+                <textarea id="message" name="message" rows="4" required placeholder="Share details about the opportunity, project scope, or timeline..." class="w-full px-4 py-2.5 rounded-xl bg-canvas border border-borderline text-white placeholder-slate-500 text-sm focus:outline-none focus:border-cyanaccent transition-colors resize-none"></textarea>
+              </div>
+              <button type="submit" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-cyanprimary hover:bg-cyanaccent text-canvas font-semibold text-sm transition-all shadow-lg shadow-cyanprimary/20">
+                <span>Send Inquiry</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="border-t border-borderline py-8 bg-canvas">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400 font-mono">
+      <p>© 2026 Kaiser Ahmed — <span class="text-cyanaccent">kaiserahmed.bd</span></p>
+      <p>Head of IT &amp; IT Infrastructure Manager • Dhaka, Bangladesh</p>
+    </div>
+  </footer>
+
+  <!-- Toast Notification Container -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden toast-enter max-w-sm px-4 py-3 rounded-xl bg-surface border border-cyanaccent/50 shadow-2xl shadow-black/50 flex items-center gap-3 no-print">
+    <span id="toast-dot" class="w-2.5 h-2.5 rounded-full bg-emeraldstatus shrink-0"></span>
+    <p id="toast-message" class="text-sm text-white font-medium"></p>
+  </div>
+
+  <!-- Interactive JavaScript -->
+  <script>
+    // Mobile Menu Toggle Logic
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIconOpen = document.getElementById('menu-icon-open');
+    const menuIconClose = document.getElementById('menu-icon-close');
+    const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+    function toggleMobileMenu() {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden', !isHidden);
+      menuIconOpen.classList.toggle('hidden', isHidden);
+      menuIconClose.classList.toggle('hidden', !isHidden);
+    }
+
+    mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        if (!mobileMenu.classList.contains('hidden')) toggleMobileMenu();
+      });
+    });
+
+    // Toast Notification Helper
+    let toastTimeout;
+    function showToast(message, type = 'success') {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      const toastDot = document.getElementById('toast-dot');
+
+      toastMsg.textContent = message;
+      toastDot.className = type === 'error'
+        ? 'w-2.5 h-2.5 rounded-full bg-red-500 shrink-0'
+        : 'w-2.5 h-2.5 rounded-full bg-emeraldstatus shrink-0';
+
+      toast.classList.remove('hidden');
+      void toast.offsetWidth;
+      toast.classList.add('show');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('show');
+        setTimeout(() => toast.classList.add('hidden'), 300);
+      }, 3200);
+    }
+
+    // Project Category Filtering
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+
+        filterButtons.forEach(b => {
+          b.classList.remove('bg-cyanprimary', 'text-canvas');
+          b.classList.add('bg-surface', 'border', 'border-borderline', 'text-slate-300');
+        });
+        btn.classList.add('bg-cyanprimary', 'text-canvas');
+        btn.classList.remove('bg-surface', 'border', 'border-borderline', 'text-slate-300');
+
+        projectCards.forEach(card => {
+          const category = card.getAttribute('data-category');
+          card.style.display = (filter === 'all' || category === filter) ? 'flex' : 'none';
+        });
+      });
+    });
+
+    // Copy Email to Clipboard (using execCommand for iframe compatibility)
+    const copyEmailBtn = document.getElementById('copy-email-btn');
+    copyEmailBtn.addEventListener('click', () => {
+      const email = 'kaiser.ahmed@bssnews.net';
+      try {
+        const textArea = document.createElement('textarea');
+        textArea.value = email;
+        textArea.style.position = 'fixed';
+        textArea.style.left = '-9999px';
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textArea);
+        showToast('Email copied: ' + email);
+      } catch (err) {
+        showToast('Unable to copy email. Please copy manually.', 'error');
+      }
+    });
+
+    // Contact Form Validation & Submission
+    const contactForm = document.getElementById('contact-form');
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      if (!name || !email || !message) {
+        showToast('Please fill in all required fields (*).', 'error');
+        return;
+      }
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        showToast('Please enter a valid email address.', 'error');
+        return;
+      }
+
+      showToast(`Thank you, ${name}! Your inquiry has been validated.`);
+      contactForm.reset();
+    });
+  </script>
+</body>
+</html>
